@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yuzz Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #24113d 0%, #0b0b12 45%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* LOADING */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #0b0b12;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: hideLoader 1s ease 1.3s forwards;
+}
+
+.loader-text {
+    font-size: 30px;
+    font-weight: bold;
+    color: #c084fc;
+    animation: pulse 0.8s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes hideLoader {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 60px 20px 45px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124, 58, 237, .35),
+            rgba(0, 0, 0, .1)
+        );
+
+    animation: headerIn 1s ease;
+}
+
+@keyframes headerIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: bold;
+    color: #d8b4fe;
+    text-shadow: 0 0 25px rgba(192,132,252,.5);
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #b7afc4;
+    font-size: 15px;
+}
+
+/* CONTAINER */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 16px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 25px;
+
+    animation: fadeUp .8s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 18px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(21,21,31,.85);
+    border: 1px solid #292938;
+
+    border-radius: 20px;
+    padding: 22px;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+
+    animation: cardIn .7s ease backwards;
+}
+
+.card:nth-child(1) { animation-delay: .1s; }
+.card:nth-child(2) { animation-delay: .2s; }
+.card:nth-child(3) { animation-delay: .3s; }
+.card:nth-child(4) { animation-delay: .4s; }
+.card:nth-child(5) { animation-delay: .5s; }
+.card:nth-child(6) { animation-delay: .6s; }
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* efek sentuh / hover */
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #a855f7;
+
+    box-shadow:
+        0 15px 40px rgba(168,85,247,.15);
+}
+
+.card:active {
+    transform: scale(.96);
+}
+
+/* ICON */
+
+.icon {
+    font-size: 43px;
+    margin-bottom: 12px;
+
+    display: inline-block;
+
+    transition: transform .3s ease;
+}
+
+.card:hover .icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* TEXT */
+
+.card h2 {
+    color: #d8b4fe;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #aaa5b5;
+    line-height: 1.5;
+    min-height: 45px;
+}
+
+.price {
+    margin: 18px 0;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    color: white;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 9px;
+}
+
+.btn {
+    position: relative;
+    overflow: hidden;
+
+    flex: 1;
+
+    padding: 12px 7px;
+
+    border-radius: 11px;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+
+    transition:
+        transform .2s ease,
+        filter .2s ease;
+}
+
+.btn:active {
+    transform: scale(.91);
+    filter: brightness(1.2);
+}
+
+/* RIPPLE */
+
+.btn::after {
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    left: var(--x);
+    top: var(--y);
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.45);
+
+    transform: scale(0);
+
+    pointer-events: none;
+}
+
+.btn.ripple::after {
+    animation: ripple .6s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(35);
+        opacity: 0;
+    }
+}
+
+.wa {
+    background: #20c763;
+}
+
+.telegram {
+    background: #229ed9;
+}
+
+/* CONTACT */
+
+.contact {
+    margin-top: 30px;
+
+    padding: 28px 20px;
+
+    text-align: center;
+
+    background: rgba(21,21,31,.85);
+
+    border: 1px solid #292938;
+
+    border-radius: 20px;
+
+    animation: fadeUp 1s ease;
+}
+
+.contact h2 {
+    margin-bottom: 8px;
+}
+
+.contact p {
+    color: #aaa5b5;
+    margin-bottom: 18px;
+}
+
+.contact .buttons {
+    max-width: 500px;
+    margin: auto;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+
+    color: #686473;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:500px) {
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+        gap: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div class="loader">
+    <div class="loader-text">
+        Yuzz Store
+    </div>
+</div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        Yuzz Store
+    </div>
+
+    <div class="subtitle">
+        Digital Store • Cepat • Mudah
+    </div>
+
+</header>
+
+
+<!-- CONTENT -->
+
+<div class="container">
+
+    <h2 class="title">
+        🛒 Pilih Produk
+    </h2>
+
+
+    <div class="products">
+
+
+        <!-- APK BUG -->
+
+        <div class="card">
+
+            <div class="icon">📱</div>
+
+            <h2>APK Bug</h2>
+
+            <p>
+                Produk aplikasi digital.
+                Hubungi admin untuk detail produk.
+            </p>
+
+            <div class="price">
+                Cek Harga
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn wa"
+                   href="https://wa.me/6285199210239?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20APK%20Bug."
+                   target="_blank">
+                    WhatsApp
+                </a>
+
+                <a class="btn telegram"
+                   href="https://t.me/Yuzz67X?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20APK%20Bug."
+                   target="_blank">
+                    Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- AKUN FF -->
+
+        <div class="card">
+
+            <div class="icon">🔥</div>
+
+            <h2>Akun FF</h2>
+
+            <p>
+                Pilihan akun Free Fire
+                yang tersedia.
+            </p>
+
+            <div class="price">
+                Cek Stok
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn wa"
+                   href="https://wa.me/6285199210239?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20akun%20FF."
+                   target="_blank">
+                    WhatsApp
+                </a>
+
+                <a class="btn telegram"
+                   href="https://t.me/Yuzz67X?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20akun%20FF."
+                   target="_blank">
+                    Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- AKUN ML -->
+
+        <div class="card">
+
+            <div class="icon">⚔️</div>
+
+            <h2>Akun ML</h2>
+
+            <p>
+                Pilihan akun Mobile Legends
+                yang tersedia.
+            </p>
+
+            <div class="price">
+                Cek Stok
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn wa"
+                   href="https://wa.me/6285199210239?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20akun%20ML."
+                   target="_blank">
+                    WhatsApp
+                </a>
+
+                <a class="btn telegram"
+                   href="https://t.me/Yuzz67X?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20akun%20ML."
+                   target="_blank">
+                    Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- APK SUNTIK -->
+
+        <div class="card">
+
+            <div class="icon">💉</div>
+
+            <h2>APK Suntik</h2>
+
+            <p>
+                Produk aplikasi digital.
+                Hubungi admin untuk detail.
+            </p>
+
+            <div class="price">
+                Cek Harga
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn wa"
+                   href="https://wa.me/6285199210239?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20APK%20Suntik."
+                   target="_blank">
+                    WhatsApp
+                </a>
+
+                <a class="btn telegram"
+                   href="https://t.me/Yuzz67X?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20APK%20Suntik."
+                   target="_blank">
+                    Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- APK ROG -->
+
+        <div class="card">
+
+            <div class="icon">🎮</div>
+
+            <h2>APK ROG</h2>
+
+            <p>
+                Aplikasi digital untuk
+                perangkat gaming.
+            </p>
+
+            <div class="price">
+                Cek Harga
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn wa"
+                   href="https://wa.me/6285199210239?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20APK%20ROG."
+                   target="_blank">
+                    WhatsApp
+                </a>
+
+                <a class="btn telegram"
+                   href="https://t.me/Yuzz67X?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20APK%20ROG."
+                   target="_blank">
+                    Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ROBLOX -->
+
+        <div class="card">
+
+            <div class="icon">🧱</div>
+
+            <h2>Akun Roblox</h2>
+
+            <p>
+                Pilihan akun Roblox
+                yang tersedia.
+            </p>
+
+            <div class="price">
+                Cek Stok
+            </div>
+
+            <div class="buttons">
+
+                <a class="btn wa"
+                   href="https://wa.me/6285199210239?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20akun%20Roblox."
+                   target="_blank">
+                    WhatsApp
+                </a>
+
+                <a class="btn telegram"
+                   href="https://t.me/Yuzz67X?text=Halo%20Yuzz%20Store%2C%20aku%20mau%20beli%20akun%20Roblox."
+                   target="_blank">
+                    Telegram
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT -->
+
+    <div class="contact">
+
+        <h2>
+            💬 Hubungi Admin
+        </h2>
+
+        <p>
+            Mau tanya stok atau produk?
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn wa"
+               href="https://wa.me/6285199210239?text=Halo%20Admin%20Yuzz%20Store%2C%20aku%20mau%20tanya."
+               target="_blank">
+                WhatsApp
+            </a>
+
+            <a class="btn telegram"
+               href="https://t.me/Yuzz67X?text=Halo%20Admin%20Yuzz%20Store%2C%20aku%20mau%20tanya."
+               target="_blank">
+                Telegram
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    © 2026 Yuzz Store
+</footer>
+
+
+<script>
+
+/* EFEK RIPPLE SAAT TOMBOL DISENTUH */
+
+document.querySelectorAll(".btn").forEach(button => {
+
+    button.addEventListener("click", function(e) {
+
+        const rect = this.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        this.style.setProperty("--x", x + "px");
+        this.style.setProperty("--y", y + "px");
+
+        this.classList.remove("ripple");
+
+        void this.offsetWidth;
+
+        this.classList.add("ripple");
+
+    });
+
+});
+
+
+/* EFEK SENTUH KARTU DI HP */
+
+document.querySelectorAll(".card").forEach(card => {
+
+    card.addEventListener("touchstart", function() {
+
+        this.style.transform = "scale(.97)";
+
+    });
+
+    card.addEventListener("touchend", function() {
+
+        this.style.transform = "";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
